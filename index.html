@@ -45,9 +45,9 @@
   .btn{appearance:none;border:0;cursor:pointer;font:700 15px/1 var(--texto-f);letter-spacing:.06em;border-radius:999px;
     padding:18px 30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s ease,box-shadow .2s ease}
   .btn:active{transform:scale(.97)}
-  .btn-oro{background:linear-gradient(180deg,var(--oro-2),var(--oro));color:#2a1600;box-shadow:0 10px 30px rgba(245,185,66,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn-oro{background:linear-gradient(180deg,var(--oro-2),var(--oro));color:#2a1600;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
   .portada .btn{margin-top:26px;width:100%;max-width:320px;animation:latido 2.2s ease-in-out infinite}
-  @keyframes latido{0%,100%{box-shadow:0 10px 30px rgba(245,185,66,.35),0 0 0 0 rgba(245,185,66,.45)}50%{box-shadow:0 10px 30px rgba(245,185,66,.35),0 0 0 14px rgba(245,185,66,0)}}
+  @keyframes latido{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 0 rgba(245,185,66,.45)}50%{box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 14px rgba(245,185,66,0)}}
   .nota{margin-top:14px;font-size:12px;color:var(--suave);display:flex;gap:6px;justify-content:center;align-items:center}
 
   /* contenido */
@@ -100,6 +100,8 @@
   .solo-si[hidden]{display:none}
   .rsvp .btn{width:100%;margin-top:6px}
   .btn[disabled]{opacity:.6;cursor:wait}
+  .btn-claro{width:100%;margin-top:12px;background:rgba(255,255,255,.1);color:var(--texto);border:1px solid rgba(255,255,255,.22);text-decoration:none}
+  .btn-claro[hidden]{display:none}
   .error{color:#ff8aa8;font-size:13px;margin-top:12px;min-height:1em;text-align:center}
   .gracias{text-align:center;padding:12px 4px 4px}
   .gracias .icono{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(245,185,66,.15);border:1px solid var(--oro)}
@@ -213,6 +215,7 @@
         </div>
         <button class="btn btn-oro" id="enviar" type="submit">Enviar confirmación</button>
         <div class="error" id="error" role="alert"></div>
+        <a class="btn btn-claro" id="respaldo" hidden>Enviar por correo</a>
       </form>
     </div>
     <div class="gracias" id="gracias" hidden>
@@ -313,15 +316,25 @@
       'Link abierto para': para || '(sin nombre en el link)'
     };
     var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    $('respaldo').hidden = true;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var reloj = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
     fetch('https://formsubmit.co/ajax/' + destino, {
-      method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(datos)
+      method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(datos),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){ return r.json(); }).then(function(j){
       if (String(j.success) !== 'true') throw new Error(j.message || 'error');
       try { localStorage.setItem('asf-rsvp', JSON.stringify({va:va, nombre:nombre})); } catch(e){}
       mostrarGracias(va);
     }).catch(function(){
-      err.textContent = 'No se pudo enviar. Revisa tu conexión e intenta de nuevo.';
-    }).then(function(){ b.disabled = false; b.textContent = 'Enviar confirmación'; });
+      // Respaldo: el invitado envía la confirmación desde su propio correo.
+      var cuerpo = Object.keys(datos).filter(function(k){ return k.charAt(0) !== '_'; })
+        .map(function(k){ return k + ': ' + datos[k]; }).join('\n');
+      var r = $('respaldo');
+      r.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(datos._subject) + '&body=' + encodeURIComponent(cuerpo);
+      r.hidden = false;
+      err.textContent = 'No se pudo enviar automáticamente. Toca el botón para enviármela por correo.';
+    }).then(function(){ clearTimeout(reloj); b.disabled = false; b.textContent = 'Enviar confirmación'; });
   });
 })();
 </script>
