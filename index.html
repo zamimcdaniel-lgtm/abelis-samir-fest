@@ -317,13 +317,24 @@
     };
     var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
     $('respaldo').hidden = true;
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var reloj = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
-    fetch('https://formsubmit.co/ajax/' + destino, {
-      method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(datos),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){ return r.json(); }).then(function(j){
-      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+    var avisos = [
+      setTimeout(function(){ b.textContent = 'Un momento, casi listo…'; }, 8000),
+      setTimeout(function(){ b.textContent = 'Sigue enviando, no cierres…'; }, 30000)
+    ];
+    // El servicio de correo a veces tarda; se espera hasta 45 s y se reintenta una vez.
+    function intento(ms){
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var reloj = setTimeout(function(){ if (ctrl) ctrl.abort(); }, ms);
+      return fetch('https://formsubmit.co/ajax/' + destino, {
+        method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(datos),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){ return r.json(); }).then(function(j){
+        clearTimeout(reloj);
+        if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+        return j;
+      }, function(e){ clearTimeout(reloj); throw e; });
+    }
+    intento(45000).catch(function(){ return intento(40000); }).then(function(){
       try { localStorage.setItem('asf-rsvp', JSON.stringify({va:va, nombre:nombre})); } catch(e){}
       mostrarGracias(va);
     }).catch(function(){
@@ -334,7 +345,7 @@
       r.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(datos._subject) + '&body=' + encodeURIComponent(cuerpo);
       r.hidden = false;
       err.textContent = 'No se pudo enviar automáticamente. Toca el botón para enviármela por correo.';
-    }).then(function(){ clearTimeout(reloj); b.disabled = false; b.textContent = 'Enviar confirmación'; });
+    }).then(function(){ avisos.forEach(clearTimeout); b.disabled = false; b.textContent = 'Enviar confirmación'; });
   });
 })();
 </script>
