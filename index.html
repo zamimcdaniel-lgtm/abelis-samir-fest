@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abelis Samir Fest · 14 de diciembre</title>
+<meta name="description" content="Te invito a mi cumpleaños. Abre tu invitación y confirma tu asistencia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abelis Samir Fest · Lunes 14 de diciembre">
+<meta property="og:description" content="Te invito a mi cumpleaños. Abre tu invitación y confirma tu asistencia.">
+<meta property="og:image" content="https://zamimcdaniel-lgtm.github.io/abelis-samir-fest/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="media/cancion.mp3" as="audio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0b0a1f; --noche-2:#14123a; --magenta:#ff2d8a; --oro:#f5b942; --oro-2:#ffd98a;
+    --mar:#22b8d8; --texto:#f4f1ff; --suave:rgba(244,241,255,.68); --linea:rgba(255,255,255,.12);
+    --display:'Anton', Impact, sans-serif; --texto-f:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--noche);color:var(--texto);font-family:var(--texto-f);line-height:1.55;min-height:100svh;overflow-x:hidden}
+  body.cerrado{overflow:hidden}
+  /* fondo ambiental */
+  .ambiente{position:fixed;inset:-40px;background:url(media/poster.jpg) center/cover;filter:blur(40px) saturate(1.3);opacity:.35;z-index:-2}
+  .ambiente::after{content:"";position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(11,10,31,.2),var(--noche) 70%)}
+
+  /* portada */
+  .portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:32px 28px calc(40px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(11,10,31,0) 18%,rgba(11,10,31,.82) 50%,var(--noche) 72%),url(media/poster.jpg) center top/cover;
+    transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s ease}
+  .portada.fuera{transform:translateY(-100%);opacity:.6;pointer-events:none}
+  .portada-in{max-width:440px;margin:0 auto;width:100%;text-align:center}
+  .eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--oro-2);font-weight:600}
+  .portada h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,14vw,68px);line-height:.95;margin:14px 0 10px;text-transform:uppercase;
+    text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .portada p{color:var(--suave);font-size:15px}
+  .btn{appearance:none;border:0;cursor:pointer;font:700 15px/1 var(--texto-f);letter-spacing:.06em;border-radius:999px;
+    padding:18px 30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s ease,box-shadow .2s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-oro{background:linear-gradient(180deg,var(--oro-2),var(--oro));color:#2a1600;box-shadow:0 10px 30px rgba(245,185,66,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+  .portada .btn{margin-top:26px;width:100%;max-width:320px;animation:latido 2.2s ease-in-out infinite}
+  @keyframes latido{0%,100%{box-shadow:0 10px 30px rgba(245,185,66,.35),0 0 0 0 rgba(245,185,66,.45)}50%{box-shadow:0 10px 30px rgba(245,185,66,.35),0 0 0 14px rgba(245,185,66,0)}}
+  .nota{margin-top:14px;font-size:12px;color:var(--suave);display:flex;gap:6px;justify-content:center;align-items:center}
+
+  /* contenido */
+  main{max-width:480px;margin:0 auto;padding:22px 20px calc(110px + env(safe-area-inset-bottom))}
+  .video{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:9/16;background:#000 url(media/poster.jpg) center/cover;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px var(--linea)}
+  .video video{width:100%;height:100%;object-fit:cover;display:block}
+  .intro{text-align:center;padding:44px 8px 8px}
+  .intro h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;text-transform:uppercase;margin:12px 0 14px}
+  .intro h2 span{color:var(--magenta)}
+  .intro p{color:var(--suave);font-size:16px;max-width:34ch;margin:0 auto}
+  .intro p b{color:var(--texto);font-weight:600}
+
+  .datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+  .dato{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--linea);border-radius:20px;padding:18px 16px}
+  .dato.ancho{grid-column:1/-1}
+  .dato small{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-2);font-weight:600}
+  .dato small svg{width:15px;height:15px;stroke:var(--oro);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dato strong{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;margin-top:10px;text-transform:uppercase}
+  .dato span{display:block;color:var(--suave);font-size:13.5px;margin-top:4px}
+  .whats{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px dashed var(--linea);color:var(--suave);font-size:13.5px}
+  .whats svg{flex:none;width:20px;height:20px;fill:#25d366;margin-top:1px}
+
+  .cuenta{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .cuenta div{background:rgba(255,45,138,.08);border:1px solid rgba(255,45,138,.25);border-radius:16px;padding:14px 4px 10px}
+  .cuenta b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+  .cuenta i{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+
+  /* confirmacion */
+  .rsvp{margin-top:44px;background:linear-gradient(180deg,var(--noche-2),#0f0d2b);border:1px solid var(--linea);border-radius:28px;padding:28px 22px 24px;position:relative;overflow:hidden}
+  .rsvp::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--magenta),var(--oro),var(--mar))}
+  .rsvp h3{font-family:var(--display);font-weight:400;font-size:34px;text-transform:uppercase;line-height:1;margin:10px 0 6px}
+  .rsvp > p{color:var(--suave);font-size:14px;margin-bottom:22px}
+  .campo{margin-bottom:16px}
+  .campo label,.leyenda{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;margin-bottom:8px;color:var(--texto)}
+  .campo input,.campo textarea,.campo select{width:100%;font:500 16px var(--texto-f);color:var(--texto);background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 16px;outline:none;transition:border-color .2s,background .2s}
+  .campo textarea{resize:vertical;min-height:84px}
+  .campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--oro);background:rgba(255,255,255,.09)}
+  .campo select option{color:#111}
+  .ayuda{font-size:12px;color:var(--suave);margin-top:6px}
+  .opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .opciones input{position:absolute;opacity:0;pointer-events:none}
+  .opciones label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:16px 8px;font-weight:700;font-size:14px;background:rgba(255,255,255,.04);transition:all .2s}
+  .opciones label em{font-style:normal;font-size:22px;line-height:1}
+  .opciones input:checked + label{border-color:var(--oro);background:rgba(245,185,66,.14);box-shadow:inset 0 0 0 1px var(--oro)}
+  .opciones input:focus-visible + label{outline:2px solid var(--oro);outline-offset:2px}
+  .solo-si{transition:opacity .25s}
+  .solo-si[hidden]{display:none}
+  .rsvp .btn{width:100%;margin-top:6px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .error{color:#ff8aa8;font-size:13px;margin-top:12px;min-height:1em;text-align:center}
+  .gracias{text-align:center;padding:12px 4px 4px}
+  .gracias .icono{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(245,185,66,.15);border:1px solid var(--oro)}
+  .gracias .icono svg{width:30px;height:30px;stroke:var(--oro);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .gracias h3{margin-top:0}
+  .gracias p{color:var(--suave);font-size:14.5px}
+  .link{background:none;border:0;color:var(--oro-2);font:600 13px var(--texto-f);text-decoration:underline;cursor:pointer;margin-top:16px}
+
+  footer{text-align:center;margin-top:40px;color:var(--suave);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+
+  /* boton de musica */
+  .musica{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    background:rgba(20,18,58,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;cursor:pointer;color:var(--texto)}
+  .barras{display:flex;gap:3px;align-items:flex-end;height:18px}
+  .barras i{width:3px;background:var(--oro);border-radius:2px;height:4px}
+  .sonando .barras i{animation:barra .9s ease-in-out infinite}
+  .sonando .barras i:nth-child(2){animation-delay:-.3s}.sonando .barras i:nth-child(3){animation-delay:-.6s}.sonando .barras i:nth-child(4){animation-delay:-.15s}
+  @keyframes barra{0%,100%{height:4px}50%{height:18px}}
+
+  .revelar{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .revelar.visto{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrado">
+<div class="ambiente" aria-hidden="true"></div>
+
+<section class="portada" id="portada" aria-label="Portada">
+  <div class="portada-in">
+    <div class="eyebrow">Invitación personal</div>
+    <h1 id="saludo">Hola</h1>
+    <p>Tienes una invitación a mi cumpleaños.</p>
+    <button class="btn btn-oro" id="abrir" type="button">Abrir invitación ♪</button>
+    <div class="nota">Sube el volumen</div>
+  </div>
+</section>
+
+<main>
+  <div class="video revelar">
+    <video id="flyer" src="media/flyer.mp4" poster="media/poster.jpg" muted playsinline preload="auto" aria-label="Flyer animado de Abelis Samir Fest"></video>
+  </div>
+
+  <section class="intro revelar">
+    <div class="eyebrow">Mi cumpleaños</div>
+    <h2>Abelis Samir <span>Fest</span></h2>
+    <p id="mensaje">Quiero celebrar mi cumpleaños contigo y me encantaría que estuvieras.</p>
+  </section>
+
+  <section class="datos">
+    <div class="dato revelar">
+      <small><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Fecha</small>
+      <strong>Lunes 14</strong><span>de diciembre</span>
+    </div>
+    <div class="dato revelar">
+      <small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hora</small>
+      <strong>3:00 p. m.</strong><span>de la tarde</span>
+    </div>
+    <div class="dato ancho revelar">
+      <small><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lugar</small>
+      <strong>Cabaña privada</strong><span>Zona aeropuerto</span>
+      <div class="whats">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+        <span>La ubicación exacta te llega por WhatsApp un día antes, el domingo 13 de diciembre.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cuenta revelar" id="cuenta" aria-label="Cuenta regresiva">
+    <div><b id="cd-d">00</b><i>Días</i></div>
+    <div><b id="cd-h">00</b><i>Horas</i></div>
+    <div><b id="cd-m">00</b><i>Min</i></div>
+    <div><b id="cd-s">00</b><i>Seg</i></div>
+  </div>
+
+  <section class="rsvp revelar" id="confirmar">
+    <div id="formulario">
+      <div class="eyebrow">Confirma tu asistencia</div>
+      <h3>¿Cuento contigo?</h3>
+      <p>Confírmame aquí para enviarte la ubicación por WhatsApp.</p>
+      <form id="form" novalidate>
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required maxlength="80">
+        </div>
+        <span class="leyenda" id="ley-asiste">¿Vienes?</span>
+        <div class="opciones" role="radiogroup" aria-labelledby="ley-asiste">
+          <input type="radio" name="asiste" id="si" value="Sí asistirá" checked>
+          <label for="si"><em>🎉</em>Sí, ahí estaré</label>
+          <input type="radio" name="asiste" id="no" value="No podrá asistir">
+          <label for="no"><em>🙏</em>No podré ir</label>
+        </div>
+        <div class="solo-si" id="solo-si">
+          <div class="campo">
+            <label for="whatsapp">Tu WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" maxlength="20">
+            <div class="ayuda">Aquí te envío la ubicación el 13 de diciembre.</div>
+          </div>
+          <div class="campo">
+            <label for="personas">¿Cuántas personas vienen, contándote?</label>
+            <select id="personas" name="personas">
+              <option value="1">Solo yo</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="nota">Mensaje para Abelis <span style="color:var(--suave);font-weight:500">(opcional)</span></label>
+          <textarea id="nota" name="nota" maxlength="500"></textarea>
+        </div>
+        <button class="btn btn-oro" id="enviar" type="submit">Enviar confirmación</button>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+    </div>
+    <div class="gracias" id="gracias" hidden>
+      <div class="icono"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="gracias-t">¡Confirmado!</h3>
+      <p id="gracias-p">Gracias. El domingo 13 de diciembre te envío la ubicación por WhatsApp.</p>
+      <button class="link" id="cambiar" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <footer>Abelis Samir Fest · 14.12</footer>
+</main>
+
+<button class="musica" id="musica" type="button" aria-label="Pausar música"><span class="barras"><i></i><i></i><i></i><i></i></span></button>
+<audio id="audio" src="media/cancion.mp3" preload="auto" loop></audio>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $('audio'), musica = $('musica'), video = $('flyer');
+
+  // Personalización: ?para=Nombre
+  var q = new URLSearchParams(location.search);
+  var para = (q.get('para') || q.get('n') || '').replace(/[<>]/g,'').trim().slice(0,40);
+  if (para) {
+    $('saludo').textContent = 'Hola, ' + para;
+    $('mensaje').textContent = para + ', quiero celebrar mi cumpleaños contigo y me encantaría que estuvieras.';
+    $('nombre').value = para;
+  }
+
+  // Música: intenta sonar de inmediato; si el navegador lo bloquea, arranca con el primer toque.
+  function pintar(){ var s = !audio.paused; musica.classList.toggle('sonando', s); musica.setAttribute('aria-label', s ? 'Pausar música' : 'Reproducir música'); }
+  function sonar(){ var p = audio.play(); if (p && p.catch) p.catch(function(){}); }
+  audio.addEventListener('play', pintar); audio.addEventListener('pause', pintar);
+  sonar();
+  function primerToque(){ if (audio.paused && !audio.dataset.pausadoAMano) sonar(); }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev, primerToque, {once:true, passive:true}); });
+  musica.addEventListener('click', function(){
+    if (audio.paused) { delete audio.dataset.pausadoAMano; sonar(); } else { audio.dataset.pausadoAMano = '1'; audio.pause(); }
+  });
+
+  // Abrir invitación
+  $('abrir').addEventListener('click', function(){
+    sonar();
+    $('portada').classList.add('fuera');
+    document.body.classList.remove('cerrado');
+    setTimeout(function(){ try { video.currentTime = 0; video.play().catch(function(){}); } catch(e){} }, 450);
+  });
+  video.addEventListener('click', function(){ video.currentTime = 0; video.play().catch(function(){}); });
+
+  // Aparición al hacer scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); } }); }, {threshold:.15});
+  document.querySelectorAll('.revelar').forEach(function(el){ io.observe(el); });
+
+  // Cuenta regresiva (hora Colombia)
+  var meta = new Date('2026-12-14T15:00:00-05:00').getTime();
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+  function tic(){
+    var r = Math.max(0, meta - Date.now());
+    if (r === 0) { $('cuenta').hidden = true; return; }
+    $('cd-d').textContent = dos(Math.floor(r / 864e5));
+    $('cd-h').textContent = dos(Math.floor(r / 36e5) % 24);
+    $('cd-m').textContent = dos(Math.floor(r / 6e4) % 60);
+    $('cd-s').textContent = dos(Math.floor(r / 1e3) % 60);
+  }
+  tic(); setInterval(tic, 1000);
+
+  // Confirmación
+  var form = $('form'), soloSi = $('solo-si');
+  function asiste(){ return $('si').checked; }
+  form.addEventListener('change', function(){ soloSi.hidden = !asiste(); });
+
+  function mostrarGracias(va){
+    $('formulario').hidden = true; $('gracias').hidden = false;
+    $('gracias-t').textContent = va ? '¡Confirmado!' : 'Gracias por avisar';
+    $('gracias-p').textContent = va ? 'Gracias. El domingo 13 de diciembre te envío la ubicación por WhatsApp.' : 'Te voy a extrañar. ¡Gracias por responder!';
+  }
+  try { var previo = JSON.parse(localStorage.getItem('asf-rsvp') || 'null'); if (previo) mostrarGracias(previo.va); } catch(e){}
+  $('cambiar').addEventListener('click', function(){ $('gracias').hidden = true; $('formulario').hidden = false; });
+
+  var destino = atob('emFtaW1jZGFuaWVsQGdtYWlsLmNvbQ==');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = $('error'); err.textContent = '';
+    var nombre = $('nombre').value.trim();
+    var tel = $('whatsapp').value.replace(/[^\d+]/g,'');
+    var va = asiste();
+    if (!nombre) { err.textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+    if (va && tel.replace(/\D/g,'').length < 10) { err.textContent = 'Escribe tu WhatsApp para enviarte la ubicación.'; $('whatsapp').focus(); return; }
+    var datos = {
+      _subject: (va ? '✅ Confirmó: ' : '❌ No asistirá: ') + nombre + ' · Abelis Samir Fest',
+      _template: 'table', _captcha: 'false',
+      'Nombre': nombre,
+      'Asistencia': va ? 'Sí asistirá' : 'No podrá asistir',
+      'WhatsApp': va ? tel : '—',
+      'Personas': va ? $('personas').value : '0',
+      'Mensaje': $('nota').value.trim() || '—',
+      'Link abierto para': para || '(sin nombre en el link)'
+    };
+    var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    fetch('https://formsubmit.co/ajax/' + destino, {
+      method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(datos)
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if (String(j.success) !== 'true') throw new Error(j.message || 'error');
+      try { localStorage.setItem('asf-rsvp', JSON.stringify({va:va, nombre:nombre})); } catch(e){}
+      mostrarGracias(va);
+    }).catch(function(){
+      err.textContent = 'No se pudo enviar. Revisa tu conexión e intenta de nuevo.';
+    }).then(function(){ b.disabled = false; b.textContent = 'Enviar confirmación'; });
+  });
+})();
+</script>
+</body>
+</html>
